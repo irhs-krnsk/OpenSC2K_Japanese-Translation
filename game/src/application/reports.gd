@@ -280,10 +280,21 @@ func _open_newspaper(id: int, opinion_subject: int) -> void:
 	if app.document_state.city == null or document_state.current_document == null:
 		return
 
+	var dialog := app.city_dialogs.newspaper_dialog
+	if not dialog.visibility_changed.is_connected(_on_newspaper_visibility_changed):
+		dialog.visibility_changed.connect(_on_newspaper_visibility_changed, CONNECT_DEFERRED)
+
+	if not dialog.visible and app.simulation_state.speed_controller != null:
+		var current_speed := app.simulation_state.speed_controller.speed
+		if current_speed != GameSpeedController.Speed.PAUSED:
+			app.simulation_state.resume_speed = current_speed
+			app.frame.select_speed(GameSpeedController.Speed.PAUSED)
+
 	if app.document_state.city.music_enabled() and app.simulation_state.simulation_engine != null:
 		app.effects_audio.play_music_track(Music.newspaper_track(app.simulation_state.simulation_engine.lfsr_random))
 
-	app.city_dialogs.newspaper_dialog.open_reports(
+#	app.city_dialogs.newspaper_dialog.open_reports(
+	dialog.open_reports(
 		app.document_state.city,
 		document_state.current_document,
 		text_resources.newspaper_data,
@@ -292,6 +303,15 @@ func _open_newspaper(id: int, opinion_subject: int) -> void:
 		id,
 		opinion_subject,
 	)
+
+func _on_newspaper_visibility_changed() -> void:
+	if app.city_dialogs.newspaper_dialog.visible:
+		return
+
+	if app.simulation_state.speed_controller != null and app.simulation_state.speed_controller.speed == GameSpeedController.Speed.PAUSED:
+		var restore := app.simulation_state.resume_speed
+		if restore != GameSpeedController.Speed.PAUSED:
+			app.frame.select_speed(restore)
 
 
 # the approval poll of a paper. returns its top complaint, or -1 without a poll
