@@ -2,7 +2,7 @@
 //! article from the story type, its argument, and a seed.
 
 use sc2k_assets::data_usa::DataUsa;
-use sc2k_assets::text::johab;
+use sc2k_assets::text::{johab, sjis};
 use sc2k_sim::sim::random::SimRandom;
 
 pub use sc2k_assets::data_usa::EXTENDED_TOKEN_BYTES;
@@ -264,6 +264,16 @@ impl<'a> Renderer<'a> {
                 continue;
             }
 
+            // Japanese text: Shift_JIS pairs (including 0x5C-escaped trail) and half-width kana
+            if self.source.is_sjis && value >= 0x80 {
+                let (point, step) = sjis::decode_at(phrase, cursor);
+                if let Some(character) = char::from_u32(point).filter(|&character| character != '\0') {
+                    self.append_text(&character.to_string())?;
+                    cursor += step;
+                    continue;
+                }
+            }
+
             if mode == Mode::Headline && value == token::SECTION {
                 return Ok(());
             }
@@ -401,9 +411,9 @@ impl<'a> Renderer<'a> {
         self.append_text(&(value & 0xff).to_string())
     }
 
-    /// Korean text keeps UTF-8. Other text keeps ASCII; other characters become spaces.
+    /// Korean and Japanese text keep UTF-8. Other text keeps ASCII; other characters become spaces.
     fn append_text(&mut self, value: &str) -> Result<(), String> {
-        if self.source.is_johab {
+        if self.source.is_johab || self.source.is_sjis {
             return self.append_bytes(value.as_bytes());
         }
 
@@ -413,6 +423,7 @@ impl<'a> Renderer<'a> {
             .collect();
         self.append_bytes(&bytes)
     }
+
 
     fn append_bytes(&mut self, values: &[u8]) -> Result<(), String> {
         values.iter().try_for_each(|&value| self.append_byte(value))
@@ -429,7 +440,7 @@ impl<'a> Renderer<'a> {
     }
 
     fn decode(&self, values: &[u8], headline: bool) -> String {
-        if self.source.is_johab {
+        if self.source.is_johab || self.source.is_sjis {
             return String::from_utf8_lossy(values).into_owned();
         }
 

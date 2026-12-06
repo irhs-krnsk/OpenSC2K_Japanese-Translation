@@ -63,8 +63,12 @@ static func _render(
 		return result
 
 	var grammar := {
-		"bases": data.bases, "counts": data.counts, "offsets": data.offsets, "grammar": data.grammar,
+		"bases": data.bases,
+		"counts": data.counts,
+		"offsets": data.offsets,
+		"grammar": data.grammar,
 		"is_johab": data.is_johab,
+		"is_sjis": data.is_sjis
 	}
 	var story := {"type": int(record.type), "argument": int(record.argument), "auxiliary": record.auxiliary}
 	var names := {"city": city_text, "mayor": mayor_text, "teams": teams}

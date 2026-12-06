@@ -10,6 +10,7 @@ mod gif;
 mod graphics_import;
 mod import_source;
 mod johab;
+mod sjis;
 mod palette;
 mod pe;
 mod png;

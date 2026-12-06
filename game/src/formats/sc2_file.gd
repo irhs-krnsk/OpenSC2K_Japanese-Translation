@@ -424,7 +424,10 @@ func city_name() -> String:
 	while end < chunk.decoded_payload.size() and chunk.decoded_payload[end] != 0:
 		end += 1
 
-	return chunk.decoded_payload.slice(1, end).get_string_from_ascii()
+	var raw := chunk.decoded_payload.slice(1, end)
+	if NativeJohab.is_text(raw, PackedInt32Array()):
+		return NativeJohab.decode_text(raw)
+	return NativeSjis.decode_text(raw)
 
 
 # SC2 and SCN names hold 30 ASCII bytes. An SC2X name holds 64 characters.
@@ -444,11 +447,8 @@ func set_city_name(value: String) -> bool:
 	if chunk == null or chunk.decoded_payload.size() != DECODED_SIZES.CNAM:
 		return false
 
-	var encoded := value.to_ascii_buffer()
-
-	if encoded.size() > 30:
-		encoded = encoded.slice(0, 30)
-
+	var encoded := NativeSjis.encode_text(value, 30)
+	
 	var changed := chunk.decoded_payload.duplicate()
 
 	for index in encoded.size():

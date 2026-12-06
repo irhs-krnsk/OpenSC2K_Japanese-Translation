@@ -177,6 +177,7 @@ func open_reports(
 		return
 
 	selected_newspaper = clampi(paper_index, 0, count - 1)
+
 	_populate_page()
 	reader.hide()
 	popup(_window_area())
@@ -348,6 +349,15 @@ func _populate_page() -> void:
 
 	if misc != old_misc:
 		misc_chunk.set_decoded_payload(misc)
+
+	# DATA_JPN.DAT（is_sjis == true）を使用している場合、均等割り付けをオフにして左揃えにする
+	if newspaper_data != null and newspaper_data.is_sjis:
+		for child in find_children("*", "", true, false):
+			if child is Label:
+				if child.horizontal_alignment == HORIZONTAL_ALIGNMENT_FILL:
+					child.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				if child.autowrap_mode != TextServer.AUTOWRAP_OFF:
+					child.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _extra_stories(misc: PackedByteArray, teams: PackedStringArray) -> Array[NewspaperContent.ExtraStory]:

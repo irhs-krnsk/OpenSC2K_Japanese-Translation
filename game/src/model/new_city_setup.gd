@@ -47,6 +47,22 @@ static func create(
 
 	var document := Sc2File.new()
 	document.apply_native(founded.document)
+
+	var is_ja := TranslationServer.get_locale().begins_with("ja")
+	var use_sjis_city := is_ja or requested_city_name.to_utf8_buffer().size() != requested_city_name.length()
+	var use_sjis_mayor := is_ja or requested_mayor_name.to_utf8_buffer().size() != requested_mayor_name.length()
+
+	if not document.is_sc2x():
+		if use_sjis_city and not requested_city_name.strip_edges().is_empty():
+			document.add_city_name_chunk()
+			document.set_city_name(requested_city_name)
+		if use_sjis_mayor and not requested_mayor_name.strip_edges().is_empty():
+			var xlab := document.find_chunk("XLAB")
+			if xlab != null:
+				var labels := xlab.decoded_payload.duplicate()
+				if Sc2LabelLayout.write(labels, 0, requested_mayor_name, false):
+					xlab.set_decoded_payload(labels, true)
+
 	random.state = founded.random_state
 
 	if game_random != null:
@@ -55,8 +71,8 @@ static func create(
 	var result := Result.new()
 	result.ok = true
 	result.document = document
-	result.city_name = founded.city_name
-	result.mayor_name = founded.mayor_name
+	result.city_name = document.city_name() if (use_sjis_city and not document.is_sc2x() and not document.city_name().is_empty()) else founded.city_name
+	result.mayor_name = requested_mayor_name if (use_sjis_mayor and not document.is_sc2x() and not requested_mayor_name.strip_edges().is_empty()) else founded.mayor_name
 	result.difficulty = difficulty
 	result.starting_year = starting_year
 	result.invention_years = founded.invention_years

@@ -2,7 +2,7 @@
 //! converted to the Windows data files, as Sc2DataConvert.
 
 use crate::data_usa::{EXTENDED_TOKEN_BYTES, STORY_PRIORITIES};
-use crate::text::johab;
+use crate::text::{johab, sjis};
 
 const TEXT_RESOURCE_PREFIX: &str = "TXT";
 const NEWSPAPER_RESOURCE_PREFIX: &str = "PPDT";
@@ -10,8 +10,8 @@ pub const NEWSPAPER_IDS: [i64; 6] = [1000, 1001, 1002, 1003, 1004, 1005];
 /// The game does not read records 1004 and 1005.
 const REQUIRED_NEWSPAPER_IDS: [i64; 4] = [1000, 1001, 1002, 1003];
 /// Windows releases and demos keep the records in index and data file pairs.
-const TEXT_FILE_NAMES: [&str; 2] = ["TEXT_USA", "TEXT"];
-const NEWSPAPER_FILE_NAMES: [&str; 2] = ["DATA_USA", "DATA"];
+const TEXT_FILE_NAMES: [&str; 3] = ["TEXT_USA", "TEXT_JPN", "TEXT"];
+const NEWSPAPER_FILE_NAMES: [&str; 3] = ["DATA_USA", "DATA_JPN", "DATA"];
 const INDEX_RECORD_SIZE: usize = 8;
 pub const BASES_ID: i64 = 1000;
 pub const COUNTS_ID: i64 = 1001;
@@ -204,10 +204,9 @@ pub fn uses_shifted_tokens(records: &Records) -> bool {
     let grammar = records.bytes(GRAMMAR_ID);
     let offsets = records.bytes(OFFSETS_ID);
 
-    if johab::is_grammar(grammar, offsets) {
+    if johab::is_grammar(grammar, offsets) || sjis::is_grammar(grammar, offsets) {
         return false;
     }
-
     let (mut shifted, mut windows) = (0, 0);
 
     for start in phrase_starts(offsets) {
@@ -236,13 +235,21 @@ pub fn uses_shifted_tokens(records: &Records) -> bool {
 
 /// The first top-level `wanted` byte of a phrase, skipping opcode arguments
 /// and Johab pairs.
-fn top_level_byte(grammar: &[u8], start: usize, wanted: u8, is_johab: bool) -> Option<usize> {
+fn top_level_byte(grammar: &[u8], start: usize, wanted: u8, is_johab: bool, is_sjis: bool) -> Option<usize> {
     let mut cursor = start;
 
     while cursor < grammar.len() && grammar[cursor] != 0 {
         if is_johab && johab::code_point(grammar, cursor) > 0 {
             cursor += 2;
             continue;
+        }
+
+        if is_sjis {
+            let (point, step) = sjis::decode_at(grammar, cursor);
+            if point > 0 {
+                cursor += step;
+                continue;
+            }
         }
 
         if grammar[cursor] == wanted {
@@ -265,6 +272,7 @@ pub fn has_headline_ends(records: &Records) -> bool {
         records.bytes(GRAMMAR_ID),
     );
     let is_johab = johab::is_grammar(grammar, offsets);
+    let is_sjis = !is_johab && sjis::is_grammar(grammar, offsets);
     let (mut stories, mut marked) = (0, 0);
 
     for (table, &priority) in STORY_PRIORITIES.iter().enumerate().take(counts.len() / 2) {
@@ -278,7 +286,7 @@ pub fn has_headline_ends(records: &Records) -> bool {
             if phrase_id * 4 + 4 <= offsets.len() {
                 stories += 1;
 
-                if top_level_byte(grammar, u32_be(offsets, phrase_id * 4), HEADLINE_END, is_johab).is_some() {
+                if top_level_byte(grammar, u32_be(offsets, phrase_id * 4), HEADLINE_END, is_johab, is_sjis).is_some() {
                     marked += 1;
                 }
             }
@@ -301,6 +309,7 @@ pub fn windows_newspaper(records: &Records) -> Records {
     let offsets = records.bytes(OFFSETS_ID);
     let mut grammar = records.bytes(GRAMMAR_ID).to_vec();
     let is_johab = johab::is_grammar(&grammar, offsets);
+    let is_sjis = !is_johab && sjis::is_grammar(&grammar, offsets);
 
     if bases.len() != counts.len() || !bases.len().is_multiple_of(2) || !offsets.len().is_multiple_of(4) || !has_headline_ends(records) {
         return Records::default();
@@ -315,7 +324,7 @@ pub fn windows_newspaper(records: &Records) -> Records {
 
     let shifted = uses_shifted_tokens(records);
 
-    if !is_johab {
+    if !is_johab && !is_sjis {
         for start in phrase_starts(offsets) {
             let mut cursor = start;
 

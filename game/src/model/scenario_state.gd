@@ -345,7 +345,10 @@ func _text_chunk(expected_header: int) -> String:
 		while end < chunk.decoded_payload.size() and chunk.decoded_payload[end] != 0:
 			end += 1
 
-		return chunk.decoded_payload.slice(4, end).get_string_from_ascii()
+		var raw := chunk.decoded_payload.slice(4, end)
+		if NativeJohab.is_text(raw, PackedInt32Array()):
+			return NativeJohab.decode_text(raw)
+		return NativeSjis.decode_text(raw)
 
 	return ""
 

@@ -1,7 +1,7 @@
 //! The text resources of TEXT_USA.DAT and its index, as TextUsaResource.
 
 use crate::bytes::{latin1, read_u32_le};
-use crate::text::johab;
+use crate::text::{johab, sjis};
 
 const INDEX_RECORD_SIZE: usize = 8;
 
@@ -34,6 +34,7 @@ pub fn load_ids(data: &[u8], index: &[u8], ids: &[i64]) -> Result<Vec<(i64, Stri
 
     let boundaries: Vec<usize> = records.iter().map(|&(_, start)| start).collect();
     let is_johab = johab::is_text(data, &boundaries);
+    let is_sjis = !is_johab && sjis::is_text(data, &boundaries);
     let mut wanted: Vec<i64> = Vec::new();
 
     for &id in ids {
@@ -51,7 +52,13 @@ pub fn load_ids(data: &[u8], index: &[u8], ids: &[i64]) -> Result<Vec<(i64, Stri
 
         let end = records.get(position + 1).map_or(data.len(), |&(_, next)| next);
         let bytes = &data[start..end];
-        let text = if is_johab { johab::decode_text(bytes) } else { latin1(bytes) };
+        let text = if is_johab {
+            johab::decode_text(bytes)
+        } else if is_sjis {
+            sjis::decode_text(bytes)
+        } else {
+            latin1(bytes)
+        };
 
         match result.iter_mut().find(|(known, _)| *known == id) {
             Some(entry) => entry.1 = text,

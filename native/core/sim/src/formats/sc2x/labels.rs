@@ -38,8 +38,14 @@ pub fn read(labels: &[u8], id: usize, wide: bool) -> Option<String> {
     let start = offset + 1;
     let text = &labels[start..start + declared];
     let end = text.iter().position(|&byte| byte == 0).unwrap_or(text.len());
+    let raw = &text[..end];
 
-    Some(text[..end].iter().map(|&byte| byte as char).collect())
+    if sc2k_assets::text::johab::is_text(raw, &[]) {
+        Some(sc2k_assets::text::johab::decode_text(raw))
+    } else {
+        Some(sc2k_assets::text::sjis::decode_text(raw))
+    }
+
 }
 
 /// Store `text` in a wide table. Text longer than the record limit is cut at a

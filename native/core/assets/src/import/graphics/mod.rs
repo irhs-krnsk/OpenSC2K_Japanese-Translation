@@ -46,6 +46,8 @@ pub const UI_FIELDS: [&str; 5] = [
 /// Bitmap resources of the interface images: the field and the resource ID of type 2.
 const UI_BITMAPS: [(&str, i64); 3] = [("toolbar_art", 2), ("industry_icons", 178), ("city_map_icons", 247)];
 const UI_FILES: [(&str, &str); 2] = [("simnation_sprites", "NEIGHBOR.BMP"), ("forest_protest_image", "403.BMP")];
+const PORTRAIT_IDS: std::ops::RangeInclusive<i64> = 197..=204;
+const NOTICE_IDS: std::ops::RangeInclusive<i64> = 400..=411;
 /// Desktop sprite archives: the file name and the Macintosh `SPRT` resource ID.
 const DESKTOP_ARCHIVES: [(&str, i64); 3] = [("LARGE", 129), ("SMALLMED", 128), ("SPECIAL", 130)];
 const DOS_ARCHIVES: [&str; 3] = ["LARGE", "SMALL", "OTHER"];
@@ -427,6 +429,111 @@ impl Importer {
             if large { &mut self.large } else { &mut self.small }.push(entry);
         }
     }
+    fn export_city_ui(&mut self, sink: &mut dyn Sink) -> Option<Object> {
+        // 英語版（BITMAPS/400.BMP があり、かつ日本語データ DATA_JPN.DAT / TEXT_JPN.DAT が無い場合）は
+        // 後段の OriginalPackExporter が city_ui を書き出すため、ファイル競合を防ぐためにスキップする
+        let is_japanese_source = self.file("DATA_JPN.DAT").is_some() || self.file("TEXT_JPN.DAT").is_some();
+        if !is_japanese_source && self.file("400.BMP").is_some() {
+            return None;
+        }
+
+        let mut portraits = Vec::new();
+        for id in PORTRAIT_IDS {
+            let decoded_opt = self
+                .typed(&format!("2/{id}"))
+                .and_then(|res| bmp::decode_indexed(&res.bytes, false).ok())
+                .or_else(|| {
+                    self.file(&format!("{id}.BMP"))
+                        .and_then(|res| bmp::decode_indexed(&res.bytes, true).ok())
+                });
+
+            if let Some(decoded) = decoded_opt {
+                let relative = format!("city_ui/{id}.png");
+                self.png(
+                    sink,
+                    &relative,
+                    decoded.width as i64,
+                    decoded.height as i64,
+                    &decoded.pixels,
+                    &decoded.palette,
+                );
+                let mut rec = Object::new();
+                rec.insert("id", Value::Int(id));
+                rec.insert("png", Value::String(relative));
+                portraits.push(Value::Object(rec));
+                self.outcome.count += 1;
+            }
+        }
+
+        let mut notices = Vec::new();
+        for id in NOTICE_IDS {
+            let decoded_opt = self
+                .file(&format!("{id}.BMP"))
+                .and_then(|res| bmp::decode_indexed(&res.bytes, true).ok())
+                .or_else(|| {
+                    self.typed(&format!("2/{id}"))
+                        .and_then(|res| bmp::decode_indexed(&res.bytes, false).ok())
+                });
+
+            if let Some(decoded) = decoded_opt {
+                let relative = format!("city_ui/{id}.png");
+                self.png(
+                    sink,
+                    &relative,
+                    decoded.width as i64,
+                    decoded.height as i64,
+                    &decoded.pixels,
+                    &decoded.palette,
+                );
+                let mut rec = Object::new();
+                rec.insert("id", Value::Int(id));
+                rec.insert("png", Value::String(relative));
+                notices.push(Value::Object(rec));
+                self.outcome.count += 1;
+            }
+        }
+
+        let mut terrain = Vec::new();
+        if let Some(decoded) = self
+            .typed("2/207")
+            .and_then(|res| bmp::decode_indexed(&res.bytes, false).ok())
+            .or_else(|| {
+                self.file("TERRAIN.BMP")
+                    .and_then(|res| bmp::decode_indexed(&res.bytes, true).ok())
+            })
+        {
+            let relative = "city_ui/207.png".to_string();
+            self.png(
+                sink,
+                &relative,
+                decoded.width as i64,
+                decoded.height as i64,
+                &decoded.pixels,
+                &decoded.palette,
+            );
+            let mut rec = Object::new();
+            rec.insert("id", Value::Int(207));
+            rec.insert("png", Value::String(relative));
+            terrain.push(Value::Object(rec));
+            self.outcome.count += 1;
+        }
+
+        if portraits.is_empty() && notices.is_empty() && terrain.is_empty() {
+            return None;
+        }
+
+        let mut city_ui = Object::new();
+        if !portraits.is_empty() {
+            city_ui.insert("portraits", Value::Array(portraits));
+        }
+        if !notices.is_empty() {
+            city_ui.insert("notices", Value::Array(notices));
+        }
+        if !terrain.is_empty() {
+            city_ui.insert("terrain", Value::Array(terrain));
+        }
+        Some(city_ui)
+    }
 
     fn export(&mut self, platform: &str, label: &str, sink: &mut dyn Sink) {
         let mut manifest = Object::new();
@@ -496,6 +603,9 @@ impl Importer {
         }
 
         manifest.insert("ui", Value::Object(ui));
+        if let Some(city_ui) = self.export_city_ui(sink) {
+            manifest.insert("city_ui", Value::Object(city_ui));
+        }
         self.warn_missing();
         self.write(sink, "pack.json", json::stringify(&Value::Object(manifest), "\t", true).as_bytes());
     }

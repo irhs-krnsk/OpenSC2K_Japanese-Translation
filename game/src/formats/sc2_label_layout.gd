@@ -53,7 +53,10 @@ static func read(labels: PackedByteArray, label_id: int) -> String:
 	while end < start + declared_length and labels[end] != 0:
 		end += 1
 
-	return labels.slice(start, end).get_string_from_ascii()
+	var raw := labels.slice(start, end)
+	if NativeJohab.is_text(raw, PackedInt32Array()):
+		return NativeJohab.decode_text(raw)
+	return NativeSjis.decode_text(raw)
 
 
 # Store `value`: 23 ASCII bytes in a legacy table, or 64 characters of UTF-8
@@ -80,17 +83,14 @@ static func write(labels: PackedByteArray, label_id: int, value: String, clear_r
 
 		return true
 
-	var ascii := value.to_ascii_buffer()
+	var encoded := NativeSjis.encode_text(value, MAX_TEXT_BYTES)
 
-	if ascii.size() > MAX_TEXT_BYTES:
-		ascii = ascii.slice(0, MAX_TEXT_BYTES)
+	labels[offset + LENGTH_OFFSET] = encoded.size()
 
-	labels[offset + LENGTH_OFFSET] = ascii.size()
+	for index in encoded.size():
+		labels[offset + TEXT_OFFSET + index] = encoded[index]
 
-	for index in ascii.size():
-		labels[offset + TEXT_OFFSET + index] = ascii[index]
-
-	labels[offset + TEXT_OFFSET + ascii.size()] = 0
+	labels[offset + TEXT_OFFSET + encoded.size()] = 0
 
 	return true
 

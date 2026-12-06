@@ -2,7 +2,7 @@
 //! phrase tables of each story type and the grammar text of each phrase.
 
 use crate::bytes::{read_u16_be, read_u32_be, read_u32_le};
-use crate::text::johab;
+use crate::text::{johab, sjis};
 
 const INDEX_RECORD_SIZE: usize = 8;
 pub const BASE_RESOURCE_ID: u32 = 1000;
@@ -45,6 +45,8 @@ pub struct DataUsa {
     pub grammar: Vec<u8>,
     /// True for the Korean grammar, whose text is Johab pairs.
     pub is_johab: bool,
+    /// True for the Japanese grammar, whose text is Shift_JIS (CP932).
+    pub is_sjis: bool,
 }
 
 impl DataUsa {
@@ -165,6 +167,7 @@ pub fn parse(data: &[u8], index: &[u8]) -> Result<DataUsa, String> {
         offsets,
         grammar: grammar.to_vec(),
         is_johab: johab::is_grammar(grammar, offset_bytes),
+        is_sjis: sjis::is_grammar(grammar, offset_bytes),
     })
 }
 
@@ -211,6 +214,7 @@ mod tests {
         assert_eq!(grammar.phrase_bytes(4), b"cd");
         assert_eq!(grammar.phrase_bytes(PHRASE_COUNT), b"");
         assert!(!grammar.is_johab);
+        assert!(!grammar.is_sjis);
     }
 
     #[test]

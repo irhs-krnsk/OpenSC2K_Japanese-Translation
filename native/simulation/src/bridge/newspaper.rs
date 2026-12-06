@@ -32,6 +32,10 @@ fn grammar_from(fields: &VarDictionary) -> DataUsa {
             .get("is_johab")
             .and_then(|value| value.try_to::<bool>().ok())
             .unwrap_or(false),
+        is_sjis: fields
+            .get("is_sjis")
+            .and_then(|value| value.try_to::<bool>().ok())
+            .unwrap_or(false), 
     }
 }
 
@@ -58,6 +62,7 @@ impl NativeNewspaper {
                 result.set("offsets", &packed_ints(&offsets));
                 result.set("grammar", &PackedByteArray::from(grammar.grammar.as_slice()));
                 result.set("is_johab", grammar.is_johab);
+                result.set("is_sjis", grammar.is_sjis);
             }
             Err(error) => {
                 result.set("ok", false);
