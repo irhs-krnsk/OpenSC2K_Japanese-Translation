@@ -55,7 +55,7 @@ func apply_network_selection(
 	if network.cancelled:
 		app.effects_audio.play_tool_failure_sound(group_index, subtool_index, "cancelled", free_mode)
 		app.status_label.theme_type_variation = ""
-		app.status_label.text = "Bridge selection canceled. No action was taken."
+		app.status_label.text = tr("Bridge selection canceled. No action was taken.")
 
 		return
 
@@ -64,12 +64,12 @@ func apply_network_selection(
 			start, finish, group_index, subtool_index, bridge_type, free_mode
 		)
 		var message := (
-			(
+			tr(
 				"Build a %s connection to a neighboring city?\n"
 				+ "The route and connection are free in Place & Print."
 			) % tr(tool_name).to_lower()
 			if free_mode
-			else (
+			else tr(
 				"Build a %s connection to a neighboring city for $%s?\n"
 				+ "The %d-tile route costs $%s and remains if you cancel."
 			) % [
@@ -135,20 +135,20 @@ func apply_network_selection(
 		]
 
 		if network.bridge_cancelled:
-			app.status_label.text += " Bridge selection was canceled."
+			app.status_label.text += tr(" Bridge selection was canceled.")
 		elif network.connection_cancelled:
-			app.status_label.text += " The neighbor connection was canceled."
+			app.status_label.text += tr(" The neighbor connection was canceled.")
 		elif not network.bridge_error.is_empty():
 			app.status_label.text += tr(" The bridge was not built: %s.") % network.bridge_error
 		elif not network.connection_error.is_empty():
-			app.status_label.text += " The connection was not offered because funds are too low."
+			app.status_label.text += tr(" The connection was not offered because funds are too low.")
 		elif network.stopped_early:
-			app.status_label.text += " The route stopped at an obstruction."
+			app.status_label.text += tr(" The route stopped at an obstruction.")
 
 	if not network.continuation_error.is_empty():
 		app.status_label.text += tr(" Route stopped: %s.") % network.continuation_error
 	elif network.bridge_built and network.stopped_early:
-		app.status_label.text += " The route stopped at an obstruction."
+		app.status_label.text += tr(" The route stopped at an obstruction.")
 
 
 func confirm_network_connection() -> void:
@@ -263,7 +263,7 @@ func cancel_bridge() -> void:
 			request.free_mode,
 		)
 		app.status_label.theme_type_variation = ""
-		app.status_label.text = "Bridge selection canceled. No action was taken."
+		app.status_label.text = tr("Bridge selection canceled. No action was taken.")
 
 		return
 
