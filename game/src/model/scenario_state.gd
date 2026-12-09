@@ -291,9 +291,26 @@ func progress_rows(city: CityState) -> Array[ProgressRow]:
 		if required <= 0:
 			continue
 
+		#var format: Callable = goal[4]
+		#rows.append(ProgressRow.create(goal[3], ("at most " if goal[5] else "at least ") + format.call(required),
+			#format.call(int(goals.values.get(goal[1], 0))), goal[0] not in goals.unmet))
+
 		var format: Callable = goal[4]
-		rows.append(ProgressRow.create(goal[3], ("at most " if goal[5] else "at least ") + format.call(required),
-			format.call(int(goals.values.get(goal[1], 0))), goal[0] not in goals.unmet))
+		var formatted_required: String = str(format.call(required))
+		var condition_template: String = (
+			TranslationServer.translate("at most %s")
+			if goal[5]
+			else TranslationServer.translate("at least %s")
+		)
+		
+		rows.append(ProgressRow.create(
+			TranslationServer.translate(goal[3]),
+			condition_template % formatted_required,
+			format.call(int(goals.values.get(goal[1], 0))),
+			goal[0] not in goals.unmet
+		))
+
+
 
 	for building: Array in [
 		["first_building", "first_building_tiles", first_building_id, first_building_tile_count],

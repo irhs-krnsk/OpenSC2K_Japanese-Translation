@@ -185,7 +185,7 @@ msgid "After copy: source graphics"
 msgstr "後: 元となるグラフィック"
 
 msgid "Air Crash"
-msgstr "飛行機事故"
+msgstr "航空機事故"
 
 msgid "Airport"
 msgstr "空港"
@@ -248,7 +248,7 @@ msgid "Auto-Budget"
 msgstr "自動予算"
 
 msgid "Auto-Goto"
-msgstr "自動で向かう"
+msgstr "被災地へ移動"
 
 msgid "Automatic"
 msgstr "自動"
@@ -284,7 +284,7 @@ msgid "Bond"
 msgstr "債券"
 
 msgid "Bond payments"
-msgstr "債券の支払い"
+msgstr "債券支払"
 
 msgid "Bonds"
 msgstr "債券"
@@ -382,7 +382,7 @@ msgid "Bulldozer"
 msgstr "ブルドーザー"
 
 msgid "Bus Depot"
-msgstr "バス停"
+msgstr "バス停留所"
 
 msgid "Can be blocked by nearby residential zones."
 msgstr "隣接する住宅地区によってブロックされる可能性があります。"
@@ -556,7 +556,7 @@ msgid "City Industry"
 msgstr "都市の工業"
 
 msgid "City Map"
-msgstr "都市のマップ"
+msgstr "マップ表示"
 
 msgid "City Map: %s"
 msgstr "都市のマップ: %s"
@@ -658,7 +658,7 @@ msgid "Connections keep the city moving"
 msgstr "都市を停滞させないためには都市の接続が必要"
 
 msgid "Construction"
-msgstr "建設中"
+msgstr "建設"
 
 msgid "Continue City"
 msgstr "都市を続ける"
@@ -760,7 +760,7 @@ msgid "Data view: off"
 msgstr "データビュー: オフ"
 
 msgid "De-zone"
-msgstr "区画の解除"
+msgstr "区画解除"
 
 msgid "Debug"
 msgstr "デバッグ"
@@ -835,7 +835,7 @@ msgid "Earthquake"
 msgstr "地震"
 
 msgid "Easy — $20,000"
-msgstr "イージー — $20,000"
+msgstr "易しい — $20,000"
 
 msgid "Edit"
 msgstr "エディット"
@@ -853,7 +853,7 @@ msgid "Education graph (e)"
 msgstr "教育のグラフ (e)"
 
 msgid "Electronics"
-msgstr "エレクトロニクス"
+msgstr "電器"
 
 msgid "Ellipse"
 msgstr "楕円"
@@ -1048,13 +1048,13 @@ msgid "Grid width"
 msgstr "グリッド幅"
 
 msgid "Hard — $10,000 bond at 3%"
-msgstr "ハード — $10,000 の債券（金利3%）"
+msgstr "難しい — $10,000 の債券（金利3%）"
 
 msgid "Health"
 msgstr "健康"
 
 msgid "Health & welfare"
-msgstr "健康・福祉"
+msgstr "健康／福祉"
 
 msgid "Health graph (h)"
 msgstr "健康のグラフ (h)"
@@ -1096,7 +1096,7 @@ msgid "Hot"
 msgstr "暑い"
 
 msgid "Hurricane"
-msgstr "ハリケーン"
+msgstr "台風"
 
 msgid "Hydroelectric Power Plant"
 msgstr "水力発電所"
@@ -1204,7 +1204,7 @@ msgid "Left wall"
 msgstr "Left wall"
 
 msgid "Level Terrain"
-msgstr "地形を均す"
+msgstr "地形平坦化"
 
 msgid "Library"
 msgstr "図書館"
@@ -1228,7 +1228,7 @@ msgid "Llama"
 msgstr "ラマ"
 
 msgid "Load Tile Set"
-msgstr "タイルセットを読み込む"
+msgstr "タイルセットを開く"
 
 msgid "Loaded %s. Map view: %s."
 msgstr "Loaded %s. Map view: %s."
@@ -1249,7 +1249,7 @@ msgid "Lower Sea Level"
 msgstr "海面を下げる"
 
 msgid "Lower Terrain"
-msgstr "地形を下げる"
+msgstr "土地を下げる"
 
 msgid "Magnification"
 msgstr "ズーム"
@@ -1303,7 +1303,7 @@ msgid "Medium"
 msgstr "ミディアム"
 
 msgid "Medium — $10,000"
-msgstr "ミディアム — $10,000"
+msgstr "普通 — $10,000"
 
 msgid "Meltdown"
 msgstr "メルトダウン"
@@ -1366,7 +1366,7 @@ msgid "Nat. Pop: %d000"
 msgstr "人口: %d000"
 
 msgid "Neighbors"
-msgstr "隣接都市"
+msgstr "近接都市"
 
 msgid "Networks"
 msgstr "交通網"
@@ -1504,7 +1504,7 @@ msgid "Paste on New Layer"
 msgstr "新しいレイヤーに貼り付け"
 
 msgid "Pause"
-msgstr "一時停止"
+msgstr "ポーズ"
 
 msgid "Petrochemical"
 msgstr "石油化学"
@@ -1528,7 +1528,7 @@ msgid "Place Forest"
 msgstr "森林の配置"
 
 msgid "Place Sign"
-msgstr "標識の設置"
+msgstr "標識ツール"
 
 msgid "Place Stream"
 msgstr "小川の配置"
@@ -1537,7 +1537,7 @@ msgid "Plane Crash"
 msgstr "飛行機事故"
 
 msgid "Play Scenario"
-msgstr "シナリオをプレイ"
+msgstr "シナリオを開く"
 
 msgid "Play a click sound when you select a toolbar or main menu button."
 msgstr "ツールバーやメインメニューのボタンを選択したときにクリック音を再生します。"
@@ -1597,7 +1597,7 @@ msgid "Power % graph (p)"
 msgstr "電力 % グラフ (p)"
 
 msgid "Power Lines"
-msgstr "電線"
+msgstr "送電線"
 
 msgid "Power Plants"
 msgstr "発電所"
@@ -1654,22 +1654,22 @@ msgid "Projected"
 msgstr "予定"
 
 msgid "Property Taxes"
-msgstr "固定資産税"
+msgstr "財産税"
 
 msgid "Property taxes"
-msgstr "固定資産税"
+msgstr "財産税"
 
 msgid "Query"
-msgstr "調査"
+msgstr "調査ツール"
 
 msgid "Query — %s"
 msgstr "調査 — %s"
 
 msgid "Rail"
-msgstr "線路"
+msgstr "鉄道"
 
 msgid "Rail Depot"
-msgstr "鉄道駅"
+msgstr "駅"
 
 msgid "Rain"
 msgstr "雨"
@@ -1678,7 +1678,7 @@ msgid "Raise Sea Level"
 msgstr "海面を上げる"
 
 msgid "Raise Terrain"
-msgstr "地形を上げる"
+msgstr "土地を上げる"
 
 msgid "Rate: %d%%"
 msgstr "レート: %d%%"
@@ -1771,7 +1771,7 @@ msgid "Residents graph (R)"
 msgstr "住人のグラフ (R)"
 
 msgid "Restore Original Tile Set"
-msgstr "オリジナルのタイルセットを復元"
+msgstr "オリジナルのタイルセットに戻す"
 
 msgid "Restored %d demolished tiles and the previous funds value."
 msgstr "破壊されたタイル %d と直前の資金額を元に戻しました。"
@@ -1819,10 +1819,10 @@ msgid "Road"
 msgstr "道路"
 
 msgid "Roads"
-msgstr "交通"
+msgstr "道路"
 
 msgid "Roads & transit"
-msgstr "道路・交通"
+msgstr "交通局"
 
 msgid "Roads, rail and subway routes connect neighborhoods with jobs. Gaps and disconnected stations can prevent trips. The City Map transport views show where the network is busy and where better connections may help."
 msgstr "道路、鉄道、地下鉄の交通網は地域と職場を結びつけています。しかし通行の途切れや駅同士の接続の悪さは移動の妨げとなります。都市のマップの交通表示機能では、交通網の混雑状況やより良い接続が求められる箇所を確認できます。"
@@ -1852,10 +1852,10 @@ msgid "Save As"
 msgstr "名前を付けて保存"
 
 msgid "Save City"
-msgstr "都市を保存"
+msgstr "都市の保存"
 
 msgid "Save City As"
-msgstr "都市に名前を付けて保存"
+msgstr "別名で保存..."
 
 msgid "Save Printable PDF..."
 msgstr "印刷可能なPDFを保存..."
@@ -1888,7 +1888,7 @@ msgid "School"
 msgstr "学校"
 
 msgid "Seaport"
-msgstr "港"
+msgstr "海港"
 
 msgid "Select %s"
 msgstr "%s 選択"
@@ -2068,7 +2068,7 @@ msgid "Small"
 msgstr "スモール"
 
 msgid "Small Park"
-msgstr "公園"
+msgstr "小公園"
 
 msgid "Snap lines"
 msgstr "線に沿わせる"
@@ -2122,7 +2122,7 @@ msgid "Start City"
 msgstr "都市を始める"
 
 msgid "Start New City"
-msgstr "新しい都市を始める"
+msgstr "新しい都市"
 
 msgid "Starting Year"
 msgstr "開始年"
@@ -2155,7 +2155,7 @@ msgid "Subway Station"
 msgstr "地下鉄駅"
 
 msgid "Subway-to-Rail Connection"
-msgstr "地下鉄と鉄道の接続"
+msgstr "地下鉄<->鉄道"
 
 msgid "Subways"
 msgstr "地下鉄"
@@ -2636,10 +2636,10 @@ msgid "Hospital services are trim, efficient and responsive."
 msgstr "病院は効果的かつ迅速なサービスを提供しています。"
 
 msgid "I have no advice at this time."
-msgstr "今は助言することはありません。"
+msgstr "今の所は別にアドバイスはありません。"
 
 msgid "I'm proud to report that crime is at an all time low."
-msgstr "犯罪の発生が少ないという報告ができることを嬉しく思います。"
+msgstr "安心してください。犯罪はほとんど発生していません。"
 
 msgid "Interest"
 msgstr "利子"
@@ -2696,7 +2696,7 @@ msgid "Our crime rate is comparable to the national average."
 msgstr "わが市の犯罪発生率は他所と比べて平均的です。"
 
 msgid "Our fire coverage is excellent."
-msgstr "消防の体制は万全です。"
+msgstr "この都市の防火力は十分です。"
 
 msgid "Our fire response is adequate."
 msgstr "消防の体制は妥当です。"
@@ -2741,13 +2741,13 @@ msgid "The people are asking for a pollution ordinance."
 msgstr "市民は公害防止の条例を求めています。"
 
 msgid "The power plants are overworked.  Let's push energy conservation."
-msgstr "電力が不足しています。省エネ運動を実施しましょう。"
+msgstr "発電所の電力が足りなくなっています。省エネを奨励しましょう。"
 
 msgid "The transit lanes are inadequate.  Float a bond and build more."
 msgstr "交通施設が不足している、債券を増やしてでももっと多く建設するべきです。"
 
 msgid "These outstanding bonds are killing us.  Raise taxes to pay them off."
-msgstr "税金を引き上げてでも借金を清算しなければ、都市は発展しません。"
+msgstr "債券の利子が収入を圧迫しています。税金を上げて払い戻ししましょう。"
 
 msgid "This city needs more firemen."
 msgstr "この都市はより多くの消防士を必要としています。"
@@ -2774,7 +2774,7 @@ msgid "While expensive, Free Clinics will make you popular."
 msgstr "クリニックは費用がかかりますが、人気は高まるでしょう。"
 
 msgid "YOU CAN'T CUT BACK ON FUNDING!  YOU WILL REGRET THIS!"
-msgstr "予算を削減などするな！後悔するぞ！"
+msgstr "よくもわしの予算をカットしたな～!!"
 
 msgid "Year to date"
 msgstr "今年度累計"
@@ -3831,7 +3831,7 @@ msgid "Tunnel construction canceled. No action was taken."
 msgstr "トンネル建設は中止されました。"
 
 msgid "The neighbor connection was canceled."
-msgstr "隣接都市への接続はキャンセルされました。"
+msgstr "近接都市への接続はキャンセルされました。"
 
 msgid "The bridge selection was canceled."
 msgstr "橋の選択はキャンセルされました。"
@@ -3849,18 +3849,18 @@ msgid ""
 "Build a highway connection to a neighboring city?\n"
 "The highway and connection are free in Place & Print."
 msgstr ""
-"隣接都市へ接続する高速道路を建設しますか？\n"
+"近接都市へ接続する高速道路を建設しますか？\n"
 "Place & Print モードでは高速道路と接続費用は無料です。"
 
 msgid ""
 "Build a highway connection to a neighboring city for $%s?\n"
 "The %d-section highway costs $%s and remains if you cancel."
 msgstr ""
-"隣接都市へ 高速道路 を接続しますか？接続費用:$%s\n"
+"近接都市へ 高速道路 を接続しますか？接続費用:$%s\n"
 "%d区画を建築します。建築費用: $%s."
 
 msgid "Neighbor Connection"
-msgstr "隣接都市との接続"
+msgstr "近接都市との接続"
 
 msgid "Build Connection"
 msgstr "接続する"
@@ -3875,13 +3875,13 @@ msgid "The route stopped at an obstruction."
 msgstr "障害物があるため、建設を途中で中断しました。"
 
 msgid " The neighbor connection was canceled."
-msgstr " 隣接都市への接続はキャンセルされました。"
+msgstr " 近接都市への接続はキャンセルされました。"
 
 msgid " The bridge selection was canceled."
 msgstr " 橋の選択はキャンセルされました。"
 
 msgid " The connection was not offered because funds are too low."
-msgstr " 資金が不足しているため、隣接都市への接続は提案されませんでした。"
+msgstr " 資金が不足しているため、近接都市への接続は提案されませんでした。"
 
 msgid " The route stopped at an obstruction."
 msgstr " 障害物があるため、ルートの建設が途中で停止しました。"
@@ -3906,7 +3906,7 @@ msgid "Density"
 msgstr "人口密度"
 
 msgid "Fire Power"
-msgstr "消防の影響力"
+msgstr "消防力有効範囲"
 
 msgid "Heightmap"
 msgstr "標高マップ"
@@ -3915,28 +3915,28 @@ msgid "Land Value"
 msgstr "地価"
 
 msgid "Police Power"
-msgstr "警察の影響力"
+msgstr "警察力有効範囲"
 
 msgid "Power Supply"
 msgstr "電力供給"
 
 msgid "Rate of Growth"
-msgstr "成長率"
+msgstr "人口増加率"
 
 msgid "Water Supply"
-msgstr "給水"
+msgstr "水道"
 
 msgid "Safety & Health"
-msgstr "治安と健康"
+msgstr "安全・健康"
 
 msgid "Promotional"
-msgstr "宣伝"
+msgstr "広報"
 
 msgid "Other"
 msgstr "その他"
 
 msgid "Structures"
-msgstr "建造物"
+msgstr "構造"
 
 msgid "Crime Rate"
 msgstr "犯罪率"
@@ -3982,64 +3982,64 @@ msgid "Estimated Annual Cost"
 msgstr "年間推定費用"
 
 msgid "1% Sales Tax"
-msgstr "消費税 1%"
+msgstr "1% 消費税"
 
 msgid "1% Income Tax"
-msgstr "所得税 1%"
+msgstr "1% 所得税"
 
 msgid "Legalized Gambling"
-msgstr "ギャンブル合法化"
+msgstr "ギャンブル公認"
 
 msgid "Parking Fines"
 msgstr "駐車違反の罰金"
 
 msgid "Volunteer Fire Dept."
-msgstr "消防団の設置."
+msgstr "自衛消防団"
 
 msgid "Public Smoking Ban"
-msgstr "公共の場での禁煙"
+msgstr "市内禁煙"
 
 msgid "Free Clinics"
-msgstr "無料診療所の開設"
+msgstr "無料診療所"
 
 msgid "Junior Sports"
-msgstr "少年スポーツの振興"
+msgstr "リトルリーグ"
 
 msgid "Pro-Reading Campaign"
-msgstr "読書推進キャンペーン"
+msgstr "弁論大会"
 
 msgid "Anti-Drug Campaign"
-msgstr "薬物撲滅キャンペーン"
+msgstr "麻薬撲滅運動"
 
 msgid "CPR Training"
-msgstr "心肺蘇生法（CPR）の普及"
+msgstr "救命活動口座"
 
 msgid "Neighborhood Watch"
-msgstr "地域防犯パトロール"
+msgstr "周辺警備"
 
 msgid "Tourist Advertising"
-msgstr "観光PRキャンペーン"
+msgstr "観光広告"
 
 msgid "Business Advertising"
-msgstr "企業誘致キャンペーン"
+msgstr "ビジネス広告"
 
 msgid "City Beautification"
 msgstr "都市美化運動"
 
 msgid "Annual Carnival"
-msgstr "毎年恒例のカーニバル"
+msgstr "カーニバル"
 
 msgid "Energy Conservation"
-msgstr "省エネルギー推進"
+msgstr "省エネ運動"
 
 msgid "Nuclear Free Zone"
-msgstr "非核地帯宣言"
+msgstr "核禁止都市"
 
 msgid "Homeless Shelter"
-msgstr "ホームレス保護施設"
+msgstr "ホームレス寮"
 
 msgid "Pollution Controls"
-msgstr "公害規制"
+msgstr "汚染削減政策"
 
 msgid ""
 "Raises revenue. Adds one point to the commercial tax rate used by demand, which reduces commercial demand.\n"
@@ -4163,7 +4163,7 @@ msgid "Estimated annual amount"
 msgstr "年間推定額"
 
 msgid "Isometric View"
-msgstr "表示範囲"
+msgstr "全体マップ表示"
 
 msgid "Show the selected map in the isometric city view."
 msgstr "画面に表示する範囲を視覚化します。"
@@ -4205,10 +4205,10 @@ msgstr ""
 "あなたの愛国心あふれる協力に\n国を代表して感謝いたします。敬礼！！"
 
 msgid "Because you have no police or firefighters, the National Guard has been deployed to your city"
-msgstr "警察や消防署が存在しないため、州兵があなたの都市に派遣されました"
+msgstr "警察官も消防士もいませんので、国防軍があなたの都市に派遣されました。"
 
 msgid "The people of your city love you so dearly that they\nhave thrown  a spontaneous parade in your honor."
-msgstr "市民はあなたを深く慕っており、自発的にあなたを称えるパレードが行われています。"
+msgstr "あなたの都市の市民はあなたをとても愛しているのであなたのために自発的にパレードを行いました。"
 
 msgid "Due to the current fiscal crisis, the city council urges you to cut back drastically on city expenditures."
 msgstr "現在の財政危機を受け、市議会はあなたに対し、市の支出を大幅に削減するよう求めています。"
@@ -4266,10 +4266,6 @@ msgstr "軍事提案は拒否されました。"
 
 msgid "The military could not find a suitable site."
 msgstr "軍は適切な用地を見つけることができませんでした。"
-
-msgid "%d of %d goals met. %d %s left."
-msgstr "%d / %d の目標を達成しました。残り: %d %s."
-
 
 msgid "HD graphics"
 msgstr "HDグラフィックス"
@@ -4499,19 +4495,79 @@ msgid "Citizen Objection"
 msgstr "市民活動"
 
 msgid "Citizens are protesting your\ndestruction of the forest."
-msgstr "市民が自然破壊に抗議しています。"
+msgstr "市民はあなたの森林破壊に抗議しています。"
 
 msgid "Blizzard Warning"
 msgstr "ブリザード警報"
 
 msgid "Hurricane Warning"
-msgstr "ハリケーン警報"
+msgstr "台風警報"
 
 msgid "Tornado Warning"
-msgstr "トルネード警報"
+msgstr "竜巻警報"
 
 msgid "Brownouts Reported"
 msgstr "停電の報告"
 
 msgid "*PAUSED*"
-msgstr "一時停止中"
+msgstr "*停止中*"
+
+msgid "Crash"
+msgstr "事故"
+
+## tr() nothing.
+msgid "%d of %d goals met. %d %s left."
+msgstr "目標の達成率: %d / %d - 残り期間: %d %s."
+
+msgid "month"
+msgstr "ヶ月"
+
+msgid "months"
+msgstr "ヶ月"
+
+## TranslationServer.translate() nothing.
+msgid "at least %s"
+msgstr "%s以上"
+
+## TranslationServer.translate() nothing.
+msgid "at most %s"
+msgstr "%s以下"
+
+msgid "Goal"
+msgstr "対象"
+
+msgid "Target"
+msgstr "目標"
+
+msgid "Now"
+msgstr "現在"
+
+msgid "City population"
+msgstr "都市の人口"
+
+msgid "Residential population"
+msgstr "住宅人口"
+
+msgid "Commercial population"
+msgstr "商業人口"
+
+msgid "Industrial population"
+msgstr "工業人口"
+
+msgid "Funds minus bonds"
+msgstr "債券分抜きで"
+
+msgid "Total land value"
+msgstr "地価の総額"
+
+msgid "Life expectancy"
+msgstr "平均寿命"
+
+msgid "Education quotient"
+msgstr "教育指数"
+
+msgid "Not met"
+msgstr "未達成"
+
+msgid "Met"
+msgstr "達成"

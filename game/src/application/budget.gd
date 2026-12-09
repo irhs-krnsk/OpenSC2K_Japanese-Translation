@@ -337,8 +337,8 @@ func open_scenario_intro(scenario: ScenarioState, starting := true) -> void:
 		var city := app.document_state.city
 		var rows := scenario.progress_rows(city)
 		var met := rows.filter(func(row: ScenarioState.ProgressRow) -> bool: return row.met).size()
-		var heading := "%d of %d goals met. %d %s left." % [met, rows.size(), scenario.time_limit_months,
-			"month" if scenario.time_limit_months == 1 else "months"]
+		var heading := tr("%d of %d goals met. %d %s left.") % [met, rows.size(), scenario.time_limit_months,
+			tr("month") if scenario.time_limit_months == 1 else tr("months")]
 		app.city_dialogs.scenario_dialog.set_progress(heading, rows)
 
 
